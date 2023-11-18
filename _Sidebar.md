@@ -1,0 +1,40 @@
+## TDK Docs
+### Table Of Contents
+
+- [Home](https://github.com/skippyr/tdk/wiki/Home)
+- **Installation**
+	- [CMake Installation](https://github.com/skippyr/tdk/wiki/Installation#cmake-installation)
+- **Styles**
+	- **Colors & Layers**
+		- [CLR Enum](https://github.com/skippyr/tdk/wiki/Styles#clr-enum)
+		- [LYR Enum](https://github.com/skippyr/tdk/wiki/Styles#lyr-enum)
+		- [set256clr Function](https://github.com/skippyr/tdk/wiki/Styles#set256clr-function)
+		- [sethexclr Function](https://github.com/skippyr/tdk/wiki/Styles#sethexclr-function)
+		- [setrgbclr Function](https://github.com/skippyr/tdk/wiki/Styles#setrgbclr-function)
+	- **Luminosity**
+		- [LUM Enum](https://github.com/skippyr/tdk/wiki/Styles#lum-enum)
+		- [setlum Function](https://github.com/skippyr/tdk/wiki/Styles#setlum-function)
+	- **Effects**
+		- [EFF Enum](https://github.com/skippyr/tdk/wiki/Styles#setlum-function)
+		- [seteff Function](https://github.com/skippyr/tdk/wiki/Styles#seteff-function)
+	- **Cursor Style**
+		- [SP Enum](https://github.com/skippyr/tdk/wiki/Styles#sp-enum)
+		- [setcursp Function](https://github.com/skippyr/tdk/wiki/Styles#setcursp-function)
+		- [setcurvis Function](https://github.com/skippyr/tdk/wiki/Styles#setcurvis-function)
+- **Properties**
+	- **Standard Streams**
+		- [istty Function](https://github.com/skippyr/tdk/wiki/Properties#istty-function)
+	- **Title & Tab Bars**
+		- [setname Function](https://github.com/skippyr/tdk/wiki/Properties#setname-function)
+	- **Screen & Cursor**
+		- [DRT Enum](https://github.com/skippyr/tdk/wiki/Properties#drt-enum)
+		- [getsize Function](https://github.com/skippyr/tdk/wiki/Properties#getsize-function)
+		- [getcurpos Function](https://github.com/skippyr/tdk/wiki/Properties#getcurpos-function)
+		- [setcurpos Function](https://github.com/skippyr/tdk/wiki/Properties#setcurpos-function)
+		- [movecur Function](https://github.com/skippyr/tdk/wiki/Properties#movecur-function)
+		- [CLN Enum](https://github.com/skippyr/tdk/wiki/Properties#cln-enum)
+		- [clear Function](https://github.com/skippyr/tdk/wiki/Properties#clear-function)
+	- **Alt Screen**
+		- [setaltscr Function](https://github.com/skippyr/tdk/wiki/Properties#setaltscr-function)
+	- **Sounds**
+		- [beep Function](https://github.com/skippyr/tdk/wiki/Properties#beep-function)
