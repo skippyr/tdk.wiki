@@ -1,3 +1,1 @@
-TDK v1.0.0.
-
-[Source Code](https://github.com/skippyr/tdk)
+This documentation refers to TDK `v.2.0.0`.

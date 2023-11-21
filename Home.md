@@ -1,13 +1,9 @@
 ## About
 
-TDK (aka. *Terminal Development Kit*) is a cross-platform terminal manipulation
-library for C that address the development of applications for Linux and
-Windows (10 or newer).
+TDK (abbreviation for "Terminal Development Kit") is a cross-platform terminal
+manipulation library for C/C++ that address the development of applications for
+Linux and Windows (10 and newer).
 
-It offers access to a variety of general use functions that allow developers to
-access and modify terminal properties and attributes.
+## Documentation
 
-## Copyright
-
-This library is released under the BSD-3-Clause license. A copy of the LICENSE
-is bundled in the repository root.
+Use the sidebar in this page to go through its documentation.

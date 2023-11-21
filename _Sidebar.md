@@ -1,40 +1,52 @@
 ## TDK Docs
 ### Table Of Contents
 
-- [Home](https://github.com/skippyr/tdk/wiki/Home)
-- **Installation**
+- [Home](https://github.com/skippyr/tdk/wiki)
+	- [About](https://github.com/skippyr/tdk/wiki#about)
+	- [Documentation](https://github.com/skippyr/tdk/wiki#documentation)
+- [Installation](https://github.com/skippyr/tdk/wiki/Installation)
 	- [CMake Installation](https://github.com/skippyr/tdk/wiki/Installation#cmake-installation)
-- **Styles**
-	- **Colors & Layers**
+	- [Dependency Headers](https://github.com/skippyr/tdk/wiki/Installation#dependency-headers)
+- [Styles](https://github.com/skippyr/tdk/wiki/Styles)
+	- [Colors](https://github.com/skippyr/tdk/wiki/Styles#colors)
+	- [Luminosity](https://github.com/skippyr/tdk/wiki/Styles#luminosity)
+	- [Effects](https://github.com/skippyr/tdk/wiki/Styles#effects)
+	- [Cursor](https://github.com/skippyr/tdk/wiki/Styles#cursor)
+	- [Enums](https://github.com/skippyr/tdk/wiki/Styles#enums)
 		- [CLR Enum](https://github.com/skippyr/tdk/wiki/Styles#clr-enum)
-		- [LYR Enum](https://github.com/skippyr/tdk/wiki/Styles#lyr-enum)
-		- [set256clr Function](https://github.com/skippyr/tdk/wiki/Styles#set256clr-function)
-		- [sethexclr Function](https://github.com/skippyr/tdk/wiki/Styles#sethexclr-function)
-		- [setrgbclr Function](https://github.com/skippyr/tdk/wiki/Styles#setrgbclr-function)
-	- **Luminosity**
+		- [EFF Enum](https://github.com/skippyr/tdk/wiki/Styles#eff-enum)
 		- [LUM Enum](https://github.com/skippyr/tdk/wiki/Styles#lum-enum)
-		- [setlum Function](https://github.com/skippyr/tdk/wiki/Styles#setlum-function)
-	- **Effects**
-		- [EFF Enum](https://github.com/skippyr/tdk/wiki/Styles#setlum-function)
-		- [seteff Function](https://github.com/skippyr/tdk/wiki/Styles#seteff-function)
-	- **Cursor Style**
+		- [LYR Enum](https://github.com/skippyr/tdk/wiki/Styles#lyr-enum)
 		- [SP Enum](https://github.com/skippyr/tdk/wiki/Styles#sp-enum)
-		- [setcursp Function](https://github.com/skippyr/tdk/wiki/Styles#setcursp-function)
-		- [setcurvis Function](https://github.com/skippyr/tdk/wiki/Styles#setcurvis-function)
-- **Properties**
-	- **Standard Streams**
-		- [istty Function](https://github.com/skippyr/tdk/wiki/Properties#istty-function)
-	- **Title & Tab Bars**
-		- [setname Function](https://github.com/skippyr/tdk/wiki/Properties#setname-function)
-	- **Screen & Cursor**
-		- [DRT Enum](https://github.com/skippyr/tdk/wiki/Properties#drt-enum)
-		- [getsize Function](https://github.com/skippyr/tdk/wiki/Properties#getsize-function)
-		- [getcurpos Function](https://github.com/skippyr/tdk/wiki/Properties#getcurpos-function)
-		- [setcurpos Function](https://github.com/skippyr/tdk/wiki/Properties#setcurpos-function)
-		- [movecur Function](https://github.com/skippyr/tdk/wiki/Properties#movecur-function)
+	- [Functions](https://github.com/skippyr/tdk/wiki/Styles#functions)
+		- [set_256_clr Function](https://github.com/skippyr/tdk/wiki/Styles#set_256_clr-function)
+		- [set_cur_sp Function](https://github.com/skippyr/tdk/wiki/Styles#set_cur_sp-function)
+		- [set_cur_vis Function](https://github.com/skippyr/tdk/wiki/Styles#set_cur_vis-function)
+		- [set_eff Function](https://github.com/skippyr/tdk/wiki/Styles#set_eff-function)
+		- [set_hex_clr Function](https://github.com/skippyr/tdk/wiki/Styles#set_hex_clr-function)
+		- [set_rgb_clr Function](https://github.com/skippyr/tdk/wiki/Styles#set_rgb_clr-function)
+- [Properties](https://github.com/skippyr/tdk/wiki/Properties)
+	- [Standard Streams](https://github.com/skippyr/tdk/wiki/Properties#standard-streams)
+	- [Title And Tab Bars](https://github.com/skippyr/tdk/wiki/Properties#title-and-tab-bars)
+	- [Screen And Cursor](https://github.com/skippyr/tdk/wiki/Properties#screen-and-cursor)
+	- [Alt Screen](https://github.com/skippyr/tdk/wiki/Properties#alt-screen)
+	- [Sounds](https://github.com/skippyr/tdk/wiki/Properties#sounds)
+	- [Enums](https://github.com/skippyr/tdk/wiki/Properties#enums)
 		- [CLN Enum](https://github.com/skippyr/tdk/wiki/Properties#cln-enum)
-		- [clear Function](https://github.com/skippyr/tdk/wiki/Properties#clear-function)
-	- **Alt Screen**
-		- [setaltscr Function](https://github.com/skippyr/tdk/wiki/Properties#setaltscr-function)
-	- **Sounds**
+	- [Functions](https://github.com/skippyr/tdk/wiki/Properties#functions)
+		- [get_cur_pos Function](https://github.com/skippyr/tdk/wiki/Properties#get_cur_pos-function)
+		- [get_size Function](https://github.com/skippyr/tdk/wiki/Properties#get_size-function)
+		- [is_tty Function](https://github.com/skippyr/tdk/wiki/Properties#is_tty-function)
 		- [beep Function](https://github.com/skippyr/tdk/wiki/Properties#beep-function)
+		- [clear Function](https://github.com/skippyr/tdk/wiki/Properties#clear-function)
+		- [set_alt_scr Function](https://github.com/skippyr/tdk/wiki/Properties#set_alt_scr-function)
+		- [set_cur_pos Function](https://github.com/skippyr/tdk/wiki/Properties#set_cur_pos-function)
+		- [set_head Function](https://github.com/skippyr/tdk/wiki/Properties#set_head-function)
+- [Implementation](https://github.com/skippyr/tdk/wiki/Implementation)
+	- [Macros](https://github.com/skippyr/tdk/wiki/Implementation#macros)
+		- [IN_PROC_ATTR Macro](https://github.com/skippyr/tdk/wiki/Implementation#in_proc_attr-macro)
+	- [Functions](https://github.com/skippyr/tdk/wiki/Implementation#functions)
+		- [calc_dgts Function](https://github.com/skippyr/tdk/wiki/Implementation#calc_dgts-function)
+		- [set_attr Function](https://github.com/skippyr/tdk/wiki/Implementation#set_attr-function)
+		- [write_ansi Function](https://github.com/skippyr/tdk/wiki/Implementation#write_ansi-function)
+		- [write_ansif Function](https://github.com/skippyr/tdk/wiki/Implementation#write_ansif-function)
