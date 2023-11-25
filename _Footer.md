@@ -1,1 +1,1 @@
-This documentation refers to TDK `v.2.0.0`.
+This documentation refers to TDK `v3.0.0`.

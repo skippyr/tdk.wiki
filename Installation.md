@@ -45,7 +45,6 @@ of your project, so you do not need to include them again:
 
 ```c
 /* C Standard Headers */
-#include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -53,7 +52,7 @@ of your project, so you do not need to include them again:
 /* Windows Headers */
 #include <Windows.h>
 #else
-/* UNIX Headers */
+/* POSIX Headers */
 #include <sys/ioctl.h>
 #include <termios.h>
 #include <unistd.h>

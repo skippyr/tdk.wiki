@@ -10,12 +10,12 @@ The terminal contains three data streams:
 
 Each of those streams can be redirected/piped to other programs or files by
 using a shell scripting language. You can check the status of a stream by using
-TDK's `is_tty` function.
+TDK's `tdk_isTTY` function.
 
 ## Title And Tab Bars
 
 The terminal, in GUI environments, usually has a title or tab bar where its
-name is displayed. You can set its name by using TDK's `set_head` function.
+name is displayed. You can set its name by using TDK's `tdk_setTitle` function.
 
 ## Screen And Cursor
 
@@ -28,122 +28,116 @@ bottom. The top left corner of the screen is the origin position, which TDK
 consider as `(column = 0, line = 0)`.
 
 After some contents have been written to the screen, you might want to clean it.
-The TDK's `CLN` enum contains all the available regions of the terminal screen
-that can be clean.
+The TDK's `tdk_CleaningRegion` enum contains all the available regions of the
+terminal screen that can be clean.
 
-You can manipulate the screen by using TDK's functions: `get_size` and `clear`.
+You can manipulate the screen by using TDK's functions: `tdk_getSize` and
+`clear`.
 
-You can manipulate the cursor by using TDK's functions: `get_cur_pos` and
-`set_cur_pos`.
+You can manipulate the cursor by using TDK's functions: `tdk_getCursorPosition`
+and `tdk_setCursorPosition`.
 
-## Alt Screen
+## Alternate Screen
 
-The alt screen is a secondary terminal screen that can be used in applications.
-It allows them to have different screens when running and to restore the
-original screen when they exit.
+The alternate screen is a secondary terminal screen that can be used in
+applications. It allows them to have different screens when running and to
+restore the original screen when they exit.
 
-You manipulate the alt screen by using the TDK's `set_alt_scr` function.
+You manipulate the alt screen by using the TDK's `tdk_setAlternateScreen`
+function.
 
 ## Sounds
 
 The terminal usually has a sound device it can interact with. You can manipulate
-it by using TDK's `beep` function.
+it by using TDK's `tdk_beep` function.
 
 ## Enums
 
-### `CLN` Enum
+### `tdk_CleaningRegion` Enum
 
 #### Declaration
 
 ```c
-enum CLN
-{
-	CLN_SCR, /* Targets the whole screen. */
-	CLN_LN   /* Targets the cursor line. */
+enum tdk_CleaningRegion {
+  tdk_CleaningRegion_Screen,
+  tdk_CleaningRegion_CursorLine
 };
 ```
 
 #### Brief
 
-A collection of the available regions of the terminal screen that can be clean.
-A region can be clean by using TDK's `clear` function.
+A collection of the available regions for a cleaning.
 
-Its name stands for "cleaning".
+- `tdk_CleaningRegion_Screen`: the whole screen region.
+- `tdk_CleaningRegion_CursorLine`: the cursor line region.
 
 ## Functions
 
-### `get_cur_pos` Function
+### `tdk_getCursorPosition` Function
 
 #### Declaration
 
 ```c
-int get_cur_pos(int *col, int *ln);
+int tdk_getCursorPosition(int *column, int *line);
 ```
 
 #### Brief
 
-Gets the terminal cursor position.
-
-Its name stands for "get cursor position".
+Gets the cursor position.
 
 #### Parameters
 
-- `col`: the memory address where the column of the cursor will be stored at.
-  If not desired, it may be set to `NULL`.
-- `ln`: the memory address where the line of the cursor will be stored at.
+- `column`: The memory address where the cursor column position will be stored
+  at. If not desired, it may be set to `NULL`.
+- `lines`: The memory address where the cursor line position will be stored at.
   If not desired, it may be set to `NULL`.
 
 #### Return Values
 
-It returns `0` if the cursor position was got successfully, and `1` if not.
-Values will only be set on success.
-
-It may fail if the standard input and standard output and error streams are
-being redirected.
+A boolean that indicates if the position was got successfully and the values
+were set. It may fail if: (1) both memory addresses are `NULL`; or (2) the
+standard input stream or standard output and error streams are being redirected.
 
 #### Side Effects
 
-- As it reads the terminal answer given in the standard input, it may lead to
-  emptying its buffer partial or completelly.
-- After reading the terminal anwer, the terminal will always have its raw mode
-  disabled.
+- As it reads the terminal answer given through the standard input, it may lead
+  to empty its buffer partial or completelly.
 
 #### Examples
 
 ```c
-int col = 0, int ln = 0;
-if (get_cur_pos(&col, &ln)) {
-	/* Add optional error handling here. */
+int column = 0, line = 0;
+if (!tdk_getCursorPosition(&column, &line)) {
+  /* Add optional error handling here. */
 }
-printf(":: Cursor Column : %d.\n", col);
-printf(":: Cursor Line   : %d.\n", ln);
+printf(":: Cursor Column : %d.\n", column);
+printf(":: Cursor Line   : %d.\n", line);
 ```
 
-### `get_size` Function
+### `tdk_getSize` Function
 
 #### Declaration
 
 ```c
-int get_size(int *col, int *ln);
+int tdk_getSize(int *columns, int *lines);
 ```
 
 #### Brief
 
-Gets the terminal screen size.
+Gets the screen size.
 
 #### Parameters
 
-- `col`: the memory address where the number of columns in the screen will be
+- `columns`: the memory address where the total of columns in the screen will be
   stored at. If not desired, it may be set to `NULL`.
-- `ln`: the memory address where the number of lines in the screen will be
+- `lines`: the memory address where the total of lines in the screen will be
   stored at. If not desired, it may be set to `NULL`.
 
 #### Return Values
 
-It returns `0` if the screen size was got successfully, and `1` if not. Values
-will only be set on success.
-
-It may fail if the standard output and error streams are being redirected.
+A boolean that indicates if the size was got successfully and the values were
+set. It may fail if: (1) both memory addresses are `NULL`; or (2) the standard
+output and error streams are being redirected.
 
 #### Examples
 
