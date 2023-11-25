@@ -142,20 +142,20 @@ output and error streams are being redirected.
 #### Examples
 
 ```c
-int col = 0, int ln = 0;
-if (get_size(&col, &ln)) {
-	/* Add optional error handling here. */
+int columns = 0, lines = 0;
+if (!tdk_getSize(&columns, &lines)) {
+  /* Add optional error handling here. */
 }
-printf(":: Total Of Columns : %d.\n", col);
-printf(":: Total Of Lines   : %d.\n", ln);
+printf(":: Total of columns: %d.\n", columns);
+printf(":: Total of lines  : %d.\n", lines);
 ```
 
-### `is_tty` Function
+### `tdk_isTTY` Function
 
 #### Declaration
 
 ```c
-int is_tty(FILE *fd);
+int tdk_isTTY(enum tdk_Stream stream);
 ```
 
 #### Brief
@@ -164,22 +164,18 @@ Checks if a standard stream is connected to a terminal screen (TTY).
 
 #### Parameters
 
-- `fd`: the file descriptor of the stream. It must be `stdin`, `stdout` or
-  `stderr`.
+- `stream`: the stream to be checked.
 
 #### Return Values
 
-It returns `1` if the stream is a TTY, and `0` if not.
+A boolean that indicates if the stream is a TTY.
 
 #### Examples
 
 ```c
-if (!is_tty(stdin) || !is_tty(stdout) && !is_tty(stderr)) {
-	/* Add optional error handling here. */
-}
-printf(":: Input  : %d.\n", is_tty(stdin));  /* Checks if stdin is TTY. */
-printf(":: Output : %d.\n", is_tty(stdout)); /* Checks if stdout is TTY. */
-printf(":: Error  : %d.\n", is_tty(stderr)); /* Checks if stderr is TTY. */
+printf(":: Input  : %d.\n", tdk_isTTY(tdk_Stream_Input));
+printf(":: Output : %d.\n", tdk_isTTY(tdk_Stream_Output));
+printf(":: Error  : %d.\n", tdk_isTTY(tdk_Stream_Error));
 ```
 
 ### `beep` Function
