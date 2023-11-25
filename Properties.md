@@ -258,6 +258,7 @@ tdk_setAlternateScreen(1);
 /* Outputs a cool message. */
 puts("Here Are Dragons!");
 /* Freezes the user inside of the screen until the Enter key gets pressed. */
+puts("-- Press the Enter key to exit ---");
 getchar();
 /* Closes the alternate screen. */
 tdk_setAlternateScreen(0);

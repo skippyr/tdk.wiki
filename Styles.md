@@ -7,329 +7,330 @@ any color of the RGB spectrum as well.
 
 The first 8 colors of the 256 colors palette are the one with best
 compatibility: as both old and modern terminals can display them. They are also
-the only ones with names and they are catalogued in TDK's `CLR` enum.
+the only ones with names and they are catalogued in TDK's `tdk_Color` enum.
 
 You can modify the colors of the foreground and background. For those, TDK refer
-as "layers" and those are catalogued in TDK's `LYR` enum.
+as "layers" and those are catalogued in TDK's `tdk_Layer` enum.
 
-Custom colors can be applied by using TDK's functions: `set_256_clr`,
-`set_hex_clr` and `set_rgb_clr`.
+Custom colors can be applied by using TDK's functions: `tdk_set256Color`,
+`tdk_setHEXColor` and `tdk_setRGBColor`.
 
-## Luminosity
+## Brightness
 
-The luminosity level of the foreground color can be customized by using TDK's
-`set_lum` function. Available luminosities are catalogued in TDK's `LUM` enum.
+The brightness of the foreground color can be customized by using TDK's
+`tdk_setBrightness` function. Available brightness are catalogued in TDK's
+`tdk_Brightness` enum.
 
 ## Effects
 
 Terminals support a range of effects defined by the ANSI standard. The effects
-with best compatibility is defined in TDK's `EFF` enum. You can set an effect
-using TDK's `set_eff` function.
+with best compatibility is defined in TDK's `tdk_Effect` enum. You can set an
+effect using TDK's `tdk_setEffect` function.
 
 ## Cursor
 
 The terminal cursor can have its shape and visibility customized. Available
-shapes are catalogued in TDK's `SP` enum. You can customize it by using TDK's
-functions: `set_cur_sp` and `set_cur_vis`.
+shapes are catalogued in TDK's `tdk_CursorShape` enum. You can customize it by
+using TDK's functions: `tdk_setCursorShape` and `tdk_setCursorVisibility`.
 
 ## Enums
 
-### `CLR` Enum
+### `tdk_Brightness` Enum
 
 #### Declaration
 
 ```c
-enum CLR
-{
-	CLR_DFT = -1, /* The default color: used for resets. */
-	CLR_BLK,      /* The black color. */
-	CLR_RED,      /* The red color. */
-	CLR_GRN,      /* The green color. */
-	CLR_YLW,      /* The yellow color. */
-	CLR_BLE,      /* The blue color. */
-	CLR_MAG,      /* The magenta color. */
-	CLR_CYN,      /* The cyan color. */
-	CLR_WHT	      /* The white color. */
+enum tdk_Brightness {
+  tdk_Brightness_Default = 22,
+  tdk_Brightness_Bold = 1,
+  tdk_Brightness_Dim
 };
 ```
 
 #### Brief
 
-A collection of the first 8 colors of the 256 colors palette plus a color used
-for resets. One of these colors can be applied by using TDK's `set_256_clr`
-function.
+A collection of the available brightness for the foreground color.
 
-Its name stands for "color".
+- `tdk_Brightness_Default`: the default brightness: used for resets.
+- `tdk_Brightness_Bold`: the bold brightness: it may be rendered as bold and/or
+  with light colors. If in bold, it may require the use of a font with bold
+  style.
+- `tdk_Brightness_Dim`: the dim brightness: it may be rendered with faded
+  colors.
 
-### `EFF` Enum
+### `tdk_Color` Enum
 
 #### Declaration
 
 ```c
-enum EFF
-{
-	EFF_ITL = 1 << 3, /* The italic effect. */
-	EFF_UND = 1 << 4, /* The underline effect. */
-	EFF_BLK = 1 << 5, /* The blinking effect. */
-	EFF_REV = 1 << 7, /* The reverse effect. */
-	EFF_CON = 1 << 8  /* The conceal effect. */
+enum tdk_Color {
+  tdk_Color_Default = -1,
+  tdk_Color_Black,
+  tdk_Color_Red,
+  tdk_Color_Green,
+  tdk_Color_Yellow,
+  tdk_Color_Blue,
+  tdk_Color_Magenta,
+  tdk_Color_Cyan,
+  tdk_Color_White
 };
 ```
 
 #### Brief
 
-A collection of the effects with best compatibility. An effect can be applied by
-using TDK's `set_eff` function.
+A collection of the colors with best compatibility. It contains the 8 first
+colors of the 256 colors palette plus one for resets.
 
-Here is the description of each effect:
+- `tdk_Color_Default`: the default color: used for resets.
+- `tdk_Color_Black`: the black color.
+- `tdk_Color_Red`: the red color.
+- `tdk_Color_Green`: the green color.
+- `tdk_Color_Yellow`: the yellow color.
+- `tdk_Color_Blue`: the blue color.
+- `tdk_Color_Magenta`: the magenta color.
+- `tdk_Color_Cyan`: the cyan color.
+- `tdk_Color_White`: the white color.
 
-- `EFF_ITL`: it makes the text look curly. You might need to use a font with
-  italics in order to view it. Bitmap terminals may render it using a different
-  background instead.
-- `EFF_UND`: it draws a horizontal line under the text.
-- `EFF_BLK`: it makes the text blink over time.
-- `EFF_REV`: it swaps the background and foreground colors.
-- `EFF_CON`: it makes the text almost invisible.
-
-Its name stands for "effect".
-
-### `LUM` Enum
+### `tdk_CursorShape` Enum
 
 #### Declaration
 
 ```c
-enum LUM
-{
-	LUM_DFT = 22, /* The default luminosity: used for resets. */
-	LUM_STR = 1,  /* The strong luminosity. */
-	LUM_WK	      /* The weak luminosity. */
+enum tdk_CursorShape {
+  tdk_CursorShape_Default,
+  tdk_CursorShape_BlinkingBlock,
+  tdk_CursorShape_Block,
+  tdk_CursorShape_BlinkingUnderline,
+  tdk_CursorShape_Underline,
+  tdk_CursorShape_BlinkingBar,
+  tdk_CursorShape_Bar
+};
+```
+
+A collection of the available cursor shapes.
+
+- `tdk_CursorShape_Default`: the default shape: used for resets.
+- `tdk_CursorShape_BlinkingBlock`: the blinking variant of the block shape.
+- `tdk_CursorShape_Block`: the regular variant of the block shape.
+- `tdk_CursorShape_BlinkingUnderline`: the blinking variant of the underline
+  shape.
+- `tdk_CursorShape_Underline`: the regular variant of the underline shape.
+- `tdk_CursorShape_BlinkingBar`: the blinking variant of the bar shape.
+- `tdk_CursorShape_Bar`: the regular variant of the bar shape.
+
+### `tdk_Effect` Enum
+
+#### Declaration
+
+```c
+enum tdk_Effect {
+  tdk_Effect_Italic = 1 << 3,
+  tdk_Effect_Underline = 1 << 4,
+  tdk_Effect_Blinking = 1 << 5,
+  tdk_Effect_Reverse = 1 << 7,
+  tdk_Effect_Conceal = 1 << 8
 };
 ```
 
 #### Brief
 
-A collection of the available luminosity levels for the foreground color. They
-can be applied by using TDK's `set_lum` function.
+A collection of the effects with best compatibility
 
-Here is a description about each luminosity:
+- `tdk_Effect_Italic`: the italic effect: it makes the text curly. It may
+  require the use of a font with italic style.
+- `tdk_Effect_Underline`: the underline effect: it draws a horizontal line below
+  the text.
+- `tdk_Effect_Blinking`: the blinking effect: it makes the text blink
+  indefinitely over time.
+- `tdk_Effect_Reverse`: the reverse effect: it swaps the foreground and
+  background colors.
+- `tdk_Effect_Conceal`: the conceal effeect: it makes the text almost invisible.
 
-- `LUM_STR`: it is rendered as bold and/or with light colors. If in bold, it
-  usually requires the use of a monospaced font with bold style.
-- `LUM_WK`: it is rendered with faded colors. It is also known as "dim".
-
-Its name stands for "luminosity".
-
-### `LYR` Enum
+### `tdk_Layer` Enum
 
 #### Declaration
 
 ```c
-enum LYR
-{
-	LYR_FG = 3, /* The foreground layer. */
-	LYR_BG	    /* The background layer. */
+enum tdk_Layer {
+  tdk_Layer_Foreground = 3,
+  tdk_Layer_Background
 };
 ```
 
 #### Brief
 
-A collection of the available layers a color can be applied on. You can set
-colors by using TDK's functions: `set_256_clr`, `set_hex_clr` and `set_rgb_clr`.
+A collection of the layers a color can be applied on.
 
-Its name stands for "layer".
-
-### `SP` Enum
-
-#### Declaration
-
-```c
-enum SP
-{
-	SP_DFT,	 /* The default shape: used for resets. */
-	SP_BBLK, /* The blinking variant of the block shape. */
-	SP_BLK,	 /* The regular variant of the block shape. */
-	SP_BUND, /* The blinking variant of the underline shape. */
-	SP_UND,	 /* The regular variant of the underline shape. */
-	SP_BBAR, /* The blinking variant of the bar shape. */
-	SP_BAR	 /* The regular variant of the bar shape. */
-};
-```
-
-#### Brief
-
-A collection of the available cursor shapes. You can set a custom shape by
-using TDK's `set_cur_sp` function.
-
-Its name stands for "shape".
+- `tdk_Layer_Foreground`: the foreground layer.
+- `tdk_Layer_Background`: the background layer.
 
 ## Functions
 
-### `set_256_clr` Function
+### `tdk_set256Color` Function
 
 #### Declaration
 
 ```c
-void set_256_clr(int lyr, int clr);
+void tdk_set256Color(enum tdk_Layer layer, int color);
 ```
 
 #### Brief
 
-Sets a color of the 256 colors palette in a specific layer. It can be used for
-resets.
-
-Its name stands for "set 256 color".
+Sets a color of the 256 colors palette in a specific layer. If the color is
+not supported by the terminal in use, it will not get applied.
 
 #### Parameters
 
-- `lyr`: the layer where the color will be applied on. It must be a value of
-  TDK's `LYR` enum.
-- `clr`: a color of the 256 colors palette to be applied. It can be a value of
-  TDK's `CLR` enum or one in range 0 to 255.
-
-If a color is not supported by the terminal in use, it will not get applied.
+- `layer`: the layer where it will be applied on.
+- `color`: The color to be applied. It can be a value of `tdk_Color` enum or one
+  in range `0` to `255`.
 
 #### Examples
 
 ```c
-set_256_clr(LYR_FG, CLR_RED); /* Sets red as foreground color. */
-set_256_clr(LYR_BG, CLR_YLW); /* Sets yellow as background color. */
-set_256_clr(LYR_FG, CLR_DFT); /* Resets the foreground color. */
-set_256_clr(LYR_BG, CLR_DFT); /* Resets the background color. */
+/* Sets red as the foreground color. */
+tdk_set256Color(tdk_Layer_Foreground, tdk_Color_Red);
+/* Sets yellow as the background color. */
+tdk_set256Color(tdk_Layer_Background, tdk_Color_Yellow);
+/* Resets the foreground color. */
+tdk_set256Color(tdk_Layer_Foreground, tdk_Color_Default);
+/* Resets the background color. */
+tdk_set256Color(tdk_Layer_Background, tdk_Color_Default);
 ```
 
-### `set_cur_sp` Function
+### `tdk_setCursorShape` Function
 
 #### Declaration
 
 ```c
-void set_cur_sp(int sp);
+void tdk_setCursorShape(enum tdk_CursorShape shape);
 ```
 
 #### Brief
 
-Sets a cursor shape.
-
-Its name stands for "set cursor shape".
+Sets the cursor shape.
 
 #### Parameters
 
-- `sp`: the shape to be set. It must be a value of TDK's `SP` enum.
+- `shape`: the shape to be set.
 
 #### Examples
 
 ```c
-set_cur_sp(SP_UND); /* Sets the underline shape. */
-set_cur_sp(SP_DFT); /* Resets the shape. */
+/* Sets the underline cursor shape. */
+tdk_setCursorShape(tdk_CursorShape_Underline);
+/* Resets the cursor shape. */
+tdk_setCursorShape(tdk_CursorShape_Default);
 ```
 
-### `set_cur_vis` Function
+### `tdk_setCursorVisibility` Function
 
 #### Declaration
 
 ```c
-void set_cur_vis(int is_vis);
+void tdk_setCursorVisibility(int isToBeVisible);
 ```
 
 #### Brief
 
 Sets the cursor visibility.
 
-Its name stands for "set cursor visibility".
-
 #### Parameters
 
-- `is_vis`: a boolean that indicates if the cursor should be visible, if `true`,
-  or invisible, if `false`.
+- `isToBeVisible`: a boolean that indicates if the cursor should be visible or
+  invisible.
 
 #### Examples
 
 ```c
-set_cur_vis(0); /* Makes the cursor invisible. */
-set_cur_vis(1); /* Makes the cursor visible. */
+/* Makes the cursor invisible. */
+tdk_setCursorVisibility(0);
+/* Makes the cursor visible. */
+tdk_setCursorVisibility(1);
 ```
 
-### `set_eff` Function
+### `tdk_setEffect` Function
 
 #### Declaration
 
 ```c
-void set_eff(int eff, int is_enb);
+void tdk_setEffect(enum tdk_Effect effect, int isToEnable);
 ```
 
 #### Brief
 
 Sets one or multiple effects.
 
-Its name stands for "set effect".
-
 #### Parameters
 
-- `eff`: one or multiple effects concatenated using the bitwise OR (`|`) to be
-  set. It must be a value of TDK's `EFF` enum.
-- `is_enb`: a boolean that if the effects should be enabled, if `true`, or
-  disabled, if `false`.
+- `effect`: one or multiple effects to be applied. Effects must be concatenated
+  by using the bitwise OR (`|`) operator.
+- `isToEnable`: a boolean that indicates if the effects should be enabled or
+  disabled.
 
 #### Examples
 
 ```c
-set_eff(EFF_ITL | EFF_BLK, 1); /* Enables italic and blinking effect. */
-set_eff(EFF_ITL, 0);	       /* Disables italic effect. */
+/* Enables the italic and blinking effects. */
+tdk_setEffect(tdk_Effect_Italic | tdk_Effect_Blinking, 1);
+/* Disables the italic effect. */
+tdk_setEffect(tdk_Effect_Italic, 0);
 ```
 
-### `set_hex_clr` Function
+### `tdk_setHEXColor` Function
 
 #### Declaration
 
 ```c
-void set_hex_clr(int lyr, int hex);
+void tdk_setHEXColor(enum tdk_Layer layer, int hex);
 ```
 
 #### Brief
 
-Sets a HEX color in a specific layer. It only works on terminals with truecolor
-support.
-
-Its name stands for "set hex color".
+Sets a HEX color in a specific layer. It requires truecolor support.
 
 #### Parameters
 
-- `lyr`: the layer where the color will be applied on. It must be a value of
-  TDK's `LYR` enum.
-- `hex`: the hex color to be applied.
+- `layer`: the layer where it will be applied on.
+- `hex`: the color to be applied. It must be a value in range `0x0` to
+  `0xffffff`.
 
 #### Examples
 
 ```c
-set_hex_clr(LYR_FG, 0xff0000); /* Sets red as foreground color. */
-set_hex_clr(LYR_BG, 0xffff00); /* Sets yellow as background color. */
+/* Sets red as the foreground color. */
+tdk_setHEXColor(tdk_Layer_Foreground, 0xff0000);
+/* Sets yellow as the background color. */
+tdk_setHEXColor(tdk_Layer_Background, 0xffff00);
 ```
 
-### `set_rgb_clr` Function
+### `tdk_setRGBColor` Function
 
 #### Declaration
 
 ```c
-void set_rgb_clr(int lyr, int r, int g, int b);
+void tdk_setRGBColor(enum tdk_Layer layer, int red, int green, int blue);
 ```
 
 #### Brief
 
-Sets an RGB color in a specific layer. It only works on terminals with truecolor
-support.
-
-Its name stands for "set rgb color".
+Sets an RGB color in a specific layer. It requires truecolor support.
 
 #### Parameters
 
-- `lyr`: the layer where the color will be applied on. It must be a value of
-  TDK's `LYR` enum.
-- `r`: the red component of the color. It must be a value in range 0 to 255.
-- `b`: the blue component of the color. It must be a value in range 0 to 255.
-- `g`: the green component of the color. It must be a value in range 0 to 255.
+- `layer`: the layer where it will be applied on.
+- `red`: the red component of the color. It must be a value in range `0` to
+  `255`.
+- `green`: the green component of the color. It must be a value in range `0` to
+  `255`.
+- `blue`: the blue component of the color. It must be a value in range `0` to
+  `255`.
 
 #### Examples
 
 ```c
-set_rgb_clr(LYR_FG, 255, 0, 0);   /* Sets red as foreground color. */
-set_rgb_clr(LYR_FG, 255, 255, 0); /* Sets yellow as foreground color. */
+/* Sets red as the foreground color. */
+tdk_setRGBColor(tdk_Layer_Foreground, 255, 0, 0);
+/* Sets yellow as the background color. */
+tdk_setRGBColor(tdk_Layer_Background, 255, 255, 0);
 ```
