@@ -106,10 +106,13 @@ standard input stream or standard output and error streams are being redirected.
 #### Examples
 
 ```c
+/* Allocates memory to host values. */
 int column = 0, line = 0;
+/* Gets the cursor position. */
 if (!tdk_getCursorPosition(&column, &line)) {
   /* Add optional error handling here. */
 }
+/* Outputs the cursor position. */
 printf(":: Cursor Column : %d.\n", column);
 printf(":: Cursor Line   : %d.\n", line);
 ```
@@ -142,10 +145,13 @@ output and error streams are being redirected.
 #### Examples
 
 ```c
+/* Allocates memory to host values. */
 int columns = 0, lines = 0;
+/* Gets the screen size. */
 if (!tdk_getSize(&columns, &lines)) {
   /* Add optional error handling here. */
 }
+/* Outputs the size. */
 printf(":: Total of columns: %d.\n", columns);
 printf(":: Total of lines  : %d.\n", lines);
 ```
@@ -173,8 +179,11 @@ A boolean that indicates if the stream is a TTY.
 #### Examples
 
 ```c
+/* Outputs if stdin is a TTY. */
 printf(":: Input  : %d.\n", tdk_isTTY(tdk_Stream_Input));
+/* Outputs if stdout is a TTY. */
 printf(":: Output : %d.\n", tdk_isTTY(tdk_Stream_Output));
+/* Outputs if stderr is a TTY. */
 printf(":: Error  : %d.\n", tdk_isTTY(tdk_Stream_Error));
 ```
 
@@ -194,6 +203,7 @@ hardware and the terminal and operating system settings.
 #### Examples
 
 ```c
+/* Emits a beep sound. */
 tdk_beep();
 ```
 
@@ -216,7 +226,9 @@ Clears a region of the terminal screen.
 #### Examples
 
 ```c
+/* Clears the whole screen. */
 tdk_clear(tdk_CleaningRegion_Screen);
+/* Clears the cursor line. */
 tdk_clear(tdk_CleaningRegion_CursorLine);
 ```
 
@@ -241,9 +253,13 @@ Sets the alternate screen.
 #### Examples
 
 ```c
+/* Opens the alternate screen. */
 tdk_setAlternateScreen(1);
+/* Outputs a cool message. */
 puts("Here Are Dragons!");
+/* Freezes the user inside of the screen until the Enter key gets pressed. */
 getchar();
+/* Closes the alternate screen. */
 tdk_setAlternateScreen(0);
 ```
 
@@ -267,7 +283,9 @@ Sets the cursor position within the screen boundaries.
 #### Examples
 
 ```c
+/* Moves the cursor to (column = 0, line = 0). */
 tdk_setCursorPosition(0, 0);
+/* Moves the cursor to (column = 5, line = 1). */
 tdk_setCursorPosition(5, 1);
 ```
 
@@ -290,5 +308,6 @@ Sets the name show in title/tab bars.
 #### Examples
 
 ```c
+/* Sets the application title. */
 tdk_setTitle("My Application");
 ```
