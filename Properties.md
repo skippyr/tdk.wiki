@@ -257,7 +257,7 @@ void tdk_setCursorPosition(int column, int line);
 
 #### Brief
 
-Sets the cursor position.
+Sets the cursor position within the screen boundaries.
 
 #### Parameters
 
