@@ -178,32 +178,31 @@ printf(":: Output : %d.\n", tdk_isTTY(tdk_Stream_Output));
 printf(":: Error  : %d.\n", tdk_isTTY(tdk_Stream_Error));
 ```
 
-### `beep` Function
+### `tdk_beep` Function
 
 #### Declaration
 
 ```c
-void beep(void);
+void tdk_beep(void);
 ```
 
 #### Brief
 
-Makes the terminal emit a beep sound. Sound, volume and output device may be
-affected by the terminal and operating system settings as well by the hardware
-in use.
+Emits a beep sound. The sound, volume and output device are affected by the
+hardware and the terminal and operating system settings.
 
 #### Examples
 
 ```c
-beep(); /* Emits a beep sound. */
+tdk_beep();
 ```
 
-### `clear` Function
+### `tdk_clear` Function
 
 #### Declaration
 
 ```c
-void clear(int cln);
+void tdk_clear(enum tdk_CleaningRegion region);
 ```
 
 #### Brief
@@ -212,93 +211,84 @@ Clears a region of the terminal screen.
 
 #### Parameters
 
-- `cln`: the region to clear. It must be a value of TDK's `CLN` enum.
+- `region`: the region to be clean.
 
 #### Examples
 
 ```c
-clear(CLN_SCR);	/* Clears the whole screen. */
-clear(CLN_LN);	/* Clears the cursor line. */
+tdk_clear(tdk_CleaningRegion_Screen);
+tdk_clear(tdk_CleaningRegion_CursorLine);
 ```
 
-### `set_alt_scr` Function
+### `tdk_setAlternateScreen` Function
 
 #### Declaration
 
 ```c
-void set_alt_scr(int is_alt);
+void tdk_setAlternateScreen(int isToEnable);
 ```
 
 #### Brief
 
-Sets the terminal alt screen.
-
-Its name stands for "set alt screen".
+Sets the alternate screen.
 
 #### Parameters
 
-- `is_alt`: a boolean that indicates if the screen should be enabled, if `true`,
-   or disabled, if `false`.
-
-Enabling the alt screen while it is already enabled will reset it.
+- `isToEnable`: a boolean that indicates if the alternate screen should be
+  enabled or disabled. Enabling the alt screen while it is already enabled will
+  reset it.
 
 #### Examples
 
 ```c
-set_alt_scr(1);		   /* Enables the alt screen. */
-puts("Here Are Dragons!"); /* Writes a cool message to the screen. */
-getchar();		   /* Freezes the user inside of the alt screen until
-			      the Enter key is pressed. */
-set_alt_scr(0);		   /* Disables the alt screen. */
+tdk_setAlternateScreen(1);
+puts("Here Are Dragons!");
+getchar();
+tdk_setAlternateScreen(0);
 ```
 
-### `set_cur_pos` Function
+### `tdk_setCursorPosition` Function
 
 #### Declaration
 
 ```c
-void set_cur_pos(int col, int ln);
+void tdk_setCursorPosition(int column, int line);
 ```
 
 #### Brief
 
-Sets the terminal cursor position.
-
-Its name stands for "set cursor position".
+Sets the cursor position.
 
 #### Parameters
 
-- `col`: the column to be set.
-- `ln`: the line to be set.
-
-The terminal will always round values on overflow to fit within its screen
-boundaries.
+- `column`: the column position to be set.
+- `line`: the line position to be set.
 
 #### Examples
 
 ```c
-set_cur_pos(0, 0); /* Sets cursor position at (column = 0, line = 0). */
-set_cur_pos(5, 1); /* Sets cursor position at (column = 5, line = 1). */
+tdk_setCursorPosition(0, 0);
+tdk_setCursorPosition(5, 1);
 ```
 
-### `set_head` Function
+### `tdk_setTitle` Function
 
 #### Declaration
 
 ```c
-void set_head(const char *head);
+void tdk_setTitle(const char *title);
 ```
 
 #### Brief
 
-Sets the name show in GUI environment title/tab bars.
+Sets the name show in title/tab bars.
 
 #### Parameters
 
-- `head`: the name to be set.
+- `title`: the name to be set.
 
 #### Examples
 
 ```c
-set_head("My Application");
+tdk_setTitle("My Application");
 ```
